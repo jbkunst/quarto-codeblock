@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Codeblock without Quarto</title>
+<link rel="stylesheet" href="../_extensions/codeblock/codeblock.css">
+<script defer src="../_extensions/codeblock/codeblock.js"></script>
+<main><h1>From data to a chart</h1>
+<div class="cb-viewer"><pre><code>europa &lt;- subset(paises, continente == "Europa")
+
+with(europa, {
+  plot(pib_per_capita, esperanza_de_vida)
+})</code></pre>
+<div class="cb-note" data-first="1" data-last="1">Select the European countries.</div>
+<div class="cb-note" data-first="3" data-last="5">Draw the relationship between income and life expectancy.</div>
+</div></main></html>

@@ -1,0 +1,6 @@
+.cb-viewer pre { max-height: 55vh; overflow: auto; }
+.cb-viewer .cb-mark { background: #fff1ae; }
+.cb-viewer .cb-note[hidden] { display: none; }
+.cb-viewer .cb-note { margin-block: 0.6em; }
+.cb-viewer .cb-trigger { position: absolute; width: 0; height: 0; }
+.cb-viewer button { margin-inline-end: 0.5em; }

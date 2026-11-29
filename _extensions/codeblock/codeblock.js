@@ -1,0 +1,60 @@
+(() => {
+  function init(root) {
+    const code = root.querySelector("pre code");
+    let lines = Array.from(code.children).filter(el => el.tagName === "SPAN");
+    if (!lines.length) {
+      lines = code.textContent.replace(/\n$/, "").split("\n").map(text => {
+        const line = document.createElement("span");
+        line.textContent = text || " ";
+        return line;
+      });
+      code.replaceChildren(...lines.flatMap((line, index) => index ? ["\n", line] : [line]));
+    }
+    const notes = Array.from(root.querySelectorAll(".cb-note"));
+    function show(step) {
+      notes.forEach((note, i) => { note.hidden = i !== step; });
+      const note = notes[step];
+      lines.forEach((line, i) => line.classList.toggle("cb-mark",
+        !!note && i + 1 >= Number(note.dataset.first) && i + 1 <= Number(note.dataset.last)));
+      const first = root.querySelector(".cb-mark");
+      if (first) {
+        const pane = root.querySelector("pre");
+        pane.scrollTop += first.getBoundingClientRect().top - pane.getBoundingClientRect().top - pane.clientHeight / 3;
+      }
+    }
+    const deck = window.Reveal;
+    if (deck && root.closest(".reveal .slides")) {
+      const triggers = notes.map(() => {
+        const trigger = document.createElement("span");
+        trigger.className = "fragment cb-trigger";
+        root.append(trigger);
+        return trigger;
+      });
+      const sync = () => show(triggers.filter(n => n.classList.contains("visible")).length - 1);
+      for (const event of ["ready", "fragmentshown", "fragmenthidden", "slidechanged"])
+        deck.on(event, sync);
+      if (deck.isReady()) deck.sync();
+      sync();
+    } else {
+      let step = -1;
+      const back = document.createElement("button");
+      const next = document.createElement("button");
+      back.textContent = "←"; next.textContent = "→";
+      back.setAttribute("aria-label", "Previous step");
+      next.setAttribute("aria-label", "Next step");
+      function go(value) {
+        step = value;
+        show(step);
+        back.disabled = step < 0;
+        next.disabled = step === notes.length - 1;
+      }
+      back.onclick = () => go(step - 1);
+      next.onclick = () => go(step + 1);
+      root.append(back, next);
+      go(-1);
+    }
+  }
+  const mount = () => document.querySelectorAll(".cb-viewer").forEach(init);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount);
+  else mount();
+})();

@@ -1,0 +1,12 @@
+---
+title: "Codeblock"
+format: revealjs
+filters: [codeblock]
+---
+
+## From data to a chart
+
+::: {.codeblock file="examples/plot.R" language="r"}
+- 1 Select the European countries.
+- 3-5 Draw the relationship between income and life expectancy.
+:::
