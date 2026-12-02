@@ -719,22 +719,22 @@ code span.wa { color: #5e5e5e; font-style: italic; }
 --r-heading-font: var(--r-main-font);
 --r-code-font: "IBM Plex Mono", monospace;
 --r-main-font-size: 22px;
---r-main-color: #303030;
---r-heading-color: #262626;
---r-background-color: #f7f8fa;
---r-link-color: #404040;
---r-link-color-hover: #171717;
---r-selection-background-color: #ddd;
+--r-main-color: #263338;
+--r-heading-color: #174a70;
+--r-background-color: #fcfdff;
+--r-link-color: #174a70;
+--r-link-color-hover: #103650;
+--r-selection-background-color: #c9dfff;
 --r-heading-font-weight: 300;
 }
-.reveal-viewport { background: #f7f8fa; }
-.reveal { font: 300 22px/1.55 var(--r-main-font); color: #303030; }
-.reveal .slides section { text-align: left; }
+.reveal-viewport { background: #fcfdff; }
+.reveal { font: 300 22px/1.55 var(--r-main-font); color: #263338; }
+.reveal .slides section { text-align: left; box-sizing: border-box; padding-inline: 4%; }
 .reveal .slides #title-slide { text-align: left; }
 .reveal .slides #title-slide h1.title { font: 300 78px/1.18 var(--r-main-font); letter-spacing: -.045em; margin: 0 0 20px; }
 .reveal .slides #title-slide .subtitle { max-width: 48em; font: 300 38px/1.3 var(--r-main-font); color: #535353; }
-.reveal .slides section h2 { font: 300 29px/1.25 var(--r-main-font); letter-spacing: -.04em; margin: 0 0 28px; padding: 0 0 15px; }
-.reveal .controls, .reveal .progress, .reveal .slide-menu-button a { color: #555; }
+.reveal .slides section h2 { font: 300 29px/1.25 var(--r-main-font); letter-spacing: -.035em; color: #174a70; margin: 0 0 28px; padding: 0 0 15px; }
+.reveal .controls, .reveal .progress, .reveal .slide-menu-button a { color: #174a70; }
 .reveal .slide-menu-button svg { filter: grayscale(1); }
 .reveal .flipbook .fb-panel { font: 300 17px/1.55 var(--r-main-font); }
 .reveal .cb-viewer pre, .reveal .flipbook .fb-panel:first-child pre { font: 400 17px/1.55 var(--r-code-font); }
@@ -747,6 +747,42 @@ code span.wa { color: #5e5e5e; font-style: italic; }
 .reveal .cb-viewer .cb-note { font: 300 17px/1.5 var(--r-main-font); }
 .reveal .cb-window, .reveal .cb-plain { margin-bottom: 16px; }
 .reveal .slides .qmd-example pre, .reveal .slides .qmd-example code { font: 400 16px/1.4 var(--r-code-font); }
+
+.reveal .slides section.parameter-table.present {
+display: flex !important;
+flex-direction: column;
+height: 100%;
+box-sizing: border-box;
+}
+.reveal .slides .parameter-table > h2 { margin-bottom: 0; }
+.reveal .slides .parameter-table > table {
+width: 100%;
+margin: auto 0;
+border-collapse: collapse;
+border: 0;
+font-size: 23px;
+line-height: 1.35;
+}
+.reveal .slides .parameter-table col:first-child { width: 35% !important; }
+.reveal .slides .parameter-table col:last-child { width: 65% !important; }
+.reveal .slides .parameter-table :is(thead, tbody, tr, th, td) {
+border: 0;
+background: transparent;
+box-shadow: none;
+}
+.reveal .slides .parameter-table :is(th, td) {
+padding: 11px 16px;
+text-align: left;
+vertical-align: middle;
+}
+.reveal .slides .parameter-table thead th { font-weight: 400; border-bottom: 1px solid #bccbd1; }
+.reveal .slides .parameter-table tbody tr:last-child td { border-bottom: 1px solid #bccbd1; }
+.reveal .slides .parameter-table code {
+padding: 0;
+background: transparent;
+font: 400 .82em/1.35 var(--r-code-font);
+color: inherit;
+}
 </style>
   <style type="text/css">.reveal
 div.sourceCode
@@ -1368,8 +1404,8 @@ Sum the sales across all orders.
 </div>
 </div>
 </section>
-<section id="parámetros-del-visor" class="slide level2">
-<h2>Parámetros del visor</h2>
+<section id="parámetros-del-visor" class="slide level2 parameter-table">
+<h2>Viewer options</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 50%">
@@ -1377,36 +1413,36 @@ Sum the sales across all orders.
 </colgroup>
 <thead>
 <tr class="header">
-<th>Parámetro</th>
-<th>Qué controla</th>
+<th>Option</th>
+<th>What it controls</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>file</code> o <code>chunk</code></td>
-<td>Ruta del script o nombre del bloque en el QMD.</td>
+<td><code>file</code> or <code>chunk</code></td>
+<td>Read a script or reuse a named block in this document.</td>
 </tr>
 <tr class="even">
 <td><code>annotation</code></td>
-<td><code>tooltip</code> junto a las líneas o <code>below</code> debajo del código.</td>
+<td>Place the note beside the code (<code>tooltip</code>) or underneath it (<code>below</code>).</td>
 </tr>
 <tr class="odd">
 <td><code>codewindow</code>, <code>code_title</code></td>
-<td>Marco y nombre en la pestaña.</td>
+<td>Show the frame and label the file tab.</td>
 </tr>
 <tr class="even">
 <td><code>code_size</code>, <code>number_lines</code></td>
-<td>Tamaño en píxeles y números de línea.</td>
+<td>Set the code size in pixels and show or hide line numbers.</td>
 </tr>
 <tr class="odd">
 <td><code>language</code></td>
-<td>Lenguaje de resaltado cuando hace falta indicarlo.</td>
+<td>Override the language used for syntax highlighting.</td>
 </tr>
 </tbody>
 </table>
 </section>
-<section id="parámetros-del-marcador" class="slide level2">
-<h2>Parámetros del marcador</h2>
+<section id="parámetros-del-marcador" class="slide level2 parameter-table">
+<h2>Highlight options</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 50%">
@@ -1414,66 +1450,70 @@ Sum the sales across all orders.
 </colgroup>
 <thead>
 <tr class="header">
-<th>Parámetro</th>
-<th>Qué controla</th>
+<th>Option</th>
+<th>What it controls</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><code>coverage</code></td>
-<td><code>block</code> cubre el ancho del código, incluidas líneas vacías. <code>text</code> sigue el texto de cada línea.</td>
+<td>Use <code>block</code> for a full-width band, including blank lines, or <code>text</code> to follow the code.</td>
 </tr>
 <tr class="even">
-<td><code>marker</code>, <code>marker_color</code></td>
-<td>Fondo (<code>highlight</code>), subrayado ondulado (<code>sketch</code>) o <code>none</code>. Color hexadecimal opcional.</td>
+<td><code>marker</code></td>
+<td>Choose a background (<code>highlight</code>), a wavy underline or outline (<code>sketch</code>), or <code>none</code>.</td>
 </tr>
 <tr class="odd">
+<td><code>marker_color</code></td>
+<td>Set a six-digit hex color for the marker.</td>
+</tr>
+<tr class="even">
 <td><code>muted</code></td>
-<td><code>true</code> atenúa las líneas fuera del rango activo.</td>
+<td>Dim lines outside the active range.</td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="parametros" class="slide level2">
-<h2>Parámetros · qué escribir en el QMD</h2>
-<p>Activa <code>filters: [codeblock]</code> en el YAML. Define el código y referencia su nombre desde el visor.</p>
+<h2>Use a named code block</h2>
+<p>Add <code>filters: [codeblock]</code> to the YAML, then refer to the source block by name.</p>
 <div class="qmd-example">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb5-1"><a href></a><span class="in">```{.python #ventas .codeblock-source}</span></span>
-<span id="cb5-2"><a href></a>ventas <span class="op">=</span> [<span class="dv">12</span>, <span class="dv">18</span>, <span class="dv">30</span>]</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb5-1"><a href></a><span class="in">```{.python #sales .codeblock-source}</span></span>
+<span id="cb5-2"><a href></a>sales <span class="op">=</span> [<span class="dv">12</span>, <span class="dv">18</span>, <span class="dv">30</span>]</span>
 <span id="cb5-3"><a href></a></span>
-<span id="cb5-4"><a href></a><span class="bu">print</span>(<span class="bu">sum</span>(ventas))</span>
+<span id="cb5-4"><a href></a><span class="bu">print</span>(<span class="bu">sum</span>(sales))</span>
 <span id="cb5-5"><a href></a><span class="in">```</span></span>
 <span id="cb5-6"><a href></a></span>
-<span id="cb5-7"><a href></a>::: {.codeblock chunk=&quot;ventas&quot; coverage=&quot;block&quot; number_lines=&quot;true&quot;}</span>
-<span id="cb5-8"><a href></a><span class="ss">- </span>1-3 Lee los importes y calcula el total.</span>
-<span id="cb5-9"><a href></a><span class="ss">- </span>3 Suma los tres importes.</span>
+<span id="cb5-7"><a href></a>::: {.codeblock chunk=&quot;sales&quot; coverage=&quot;block&quot; number_lines=&quot;true&quot;}</span>
+<span id="cb5-8"><a href></a><span class="ss">- </span>1-3 Read the amounts and calculate the total.</span>
+<span id="cb5-9"><a href></a><span class="ss">- </span>3 Add the three amounts.</span>
 <span id="cb5-10"><a href></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Cambia a <code>number_lines=&quot;false&quot;</code> para ocultar la numeración.</p>
+<p>Set <code>number_lines=&quot;false&quot;</code> to hide line numbers.</p>
 </section>
 <section id="resultado-bloque-nombrado" class="slide level2">
-<h2>Resultado · bloque nombrado</h2>
+<h2>Annotated output</h2>
 <div class="cb-viewer" data-annotation="below" data-coverage="block" data-marker="highlight" data-muted="false">
 <div class="cb-window">
 <div class="header">
 <div class="file">
-<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 32 32" style="height: 1em; width: 1em;"><g transform="matrix(.1617 0 0 .158089 -107.53764 -81.66187)"><path d="M716.255 544.487c0-13.623 3.653-21.034 23.822-24.563 13.693-2.4 31.25-2.7 47.627 0 12.935 2.135 23.822 11.77 23.822 24.563v44.945c0 13.182-10.57 23.98-23.822 23.98h-47.627c-16.164 0-29.787 13.782-29.787 29.363v21.564h-16.376c-13.852 0-21.917-9.988-25.305-23.964-4.57-18.776-4.376-29.963 0-47.945 3.794-15.687 15.917-23.964 29.77-23.964h65.52v-6h-47.645v-17.98z" fill="#366a96" /><path d="M811.527 688.32c0 13.623-11.823 20.523-23.822 23.964-18.052 5.188-32.54 4.394-47.627 0-12.6-3.67-23.822-11.17-23.822-23.964v-44.945c0-12.935 10.782-23.98 23.822-23.98h47.627c15.864 0 29.787-13.71 29.787-29.963v-20.964h17.858c13.87 0 20.4 10.305 23.822 23.964 4.764 18.97 4.976 33.157 0 47.945-4.817 14.364-9.97 23.964-23.822 23.964H763.9v6h47.627v17.98z" fill="#ffc836" /><path d="M728.166 541.505c0-4.976 3.988-9 8.93-9 4.923 0 8.93 4.023 8.93 9 0 4.96-4.006 8.982-8.93 8.982-4.94 0-8.93-4.023-8.93-8.982zm53.59 149.798c0-4.96 4.006-8.982 8.93-8.982 4.94 0 8.93 4.023 8.93 8.982 0 4.976-3.988 9-8.93 9-4.923 0-8.93-4.023-8.93-9z" fill="#fff" /></g></svg>ventas
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 32 32" style="height: 1em; width: 1em;"><g transform="matrix(.1617 0 0 .158089 -107.53764 -81.66187)"><path d="M716.255 544.487c0-13.623 3.653-21.034 23.822-24.563 13.693-2.4 31.25-2.7 47.627 0 12.935 2.135 23.822 11.77 23.822 24.563v44.945c0 13.182-10.57 23.98-23.822 23.98h-47.627c-16.164 0-29.787 13.782-29.787 29.363v21.564h-16.376c-13.852 0-21.917-9.988-25.305-23.964-4.57-18.776-4.376-29.963 0-47.945 3.794-15.687 15.917-23.964 29.77-23.964h65.52v-6h-47.645v-17.98z" fill="#366a96" /><path d="M811.527 688.32c0 13.623-11.823 20.523-23.822 23.964-18.052 5.188-32.54 4.394-47.627 0-12.6-3.67-23.822-11.17-23.822-23.964v-44.945c0-12.935 10.782-23.98 23.822-23.98h47.627c15.864 0 29.787-13.71 29.787-29.963v-20.964h17.858c13.87 0 20.4 10.305 23.822 23.964 4.764 18.97 4.976 33.157 0 47.945-4.817 14.364-9.97 23.964-23.822 23.964H763.9v6h47.627v17.98z" fill="#ffc836" /><path d="M728.166 541.505c0-4.976 3.988-9 8.93-9 4.923 0 8.93 4.023 8.93 9 0 4.96-4.006 8.982-8.93 8.982-4.94 0-8.93-4.023-8.93-8.982zm53.59 149.798c0-4.96 4.006-8.982 8.93-8.982 4.94 0 8.93 4.023 8.93 8.982 0 4.976-3.988 9-8.93 9-4.923 0-8.93-4.023-8.93-9z" fill="#fff" /></g></svg>sales
 </div>
 </div>
 <div class="textarea">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" data-code-copy="false"><pre class="sourceCode numberSource python numberLines number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href></a>ventas <span class="op">=</span> [<span class="dv">12</span>, <span class="dv">18</span>, <span class="dv">30</span>]</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" data-code-copy="false"><pre class="sourceCode numberSource python numberLines number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href></a>sales <span class="op">=</span> [<span class="dv">12</span>, <span class="dv">18</span>, <span class="dv">30</span>]</span>
 <span id="cb6-2"><a href></a></span>
-<span id="cb6-3"><a href></a><span class="bu">print</span>(<span class="bu">sum</span>(ventas))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb6-3"><a href></a><span class="bu">print</span>(<span class="bu">sum</span>(sales))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 <div class="cb-note" data-first="1" data-last="3">
-Lee los importes y calcula el total.
+Read the amounts and calculate the total.
 </div>
 <div class="cb-note" data-first="3" data-last="3">
-Suma los tres importes.
+Add the three amounts.
 </div>
 </div>
-<p>Codewindow está activo por defecto. Usa <code>codewindow=&quot;false&quot;</code> para ocultar el marco o <code>annotation=&quot;below&quot;</code> para mostrar la nota debajo.</p>
+<p>The frame is on by default. Use <code>codewindow=&quot;false&quot;</code> to hide it or <code>annotation=&quot;tooltip&quot;</code> to place the note beside the code.</p>
 
 </section>
     </div>

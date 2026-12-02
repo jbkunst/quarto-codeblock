@@ -1,5 +1,5 @@
-europa <- subset(paises, continente == "Europa")
+europe <- subset(countries, continent == "Europe")
 
-with(europa, {
-  plot(pib_per_capita, esperanza_de_vida)
+with(europe, {
+  plot(gdp_per_capita, life_expectancy)
 })

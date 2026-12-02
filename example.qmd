@@ -40,56 +40,57 @@ filters: [codeblock]
 - 4-5 Sum the sales across all orders.
 :::
 
-## Parámetros del visor
+## Viewer options {#parámetros-del-visor .parameter-table}
 
-| Parámetro | Qué controla |
+| Option | What it controls |
 |---|---|
-| `file` o `chunk` | Ruta del script o nombre del bloque en el QMD. |
-| `annotation` | `tooltip` junto a las líneas o `below` debajo del código. |
-| `codewindow`, `code_title` | Marco y nombre en la pestaña. |
-| `code_size`, `number_lines` | Tamaño en píxeles y números de línea. |
-| `language` | Lenguaje de resaltado cuando hace falta indicarlo. |
+| `file` or `chunk` | Read a script or reuse a named block in this document. |
+| `annotation` | Place the note beside the code (`tooltip`) or underneath it (`below`). |
+| `codewindow`, `code_title` | Show the frame and label the file tab. |
+| `code_size`, `number_lines` | Set the code size in pixels and show or hide line numbers. |
+| `language` | Override the language used for syntax highlighting. |
 
-## Parámetros del marcador
+## Highlight options {#parámetros-del-marcador .parameter-table}
 
-| Parámetro | Qué controla |
+| Option | What it controls |
 |---|---|
-| `coverage` | `block` cubre el ancho del código, incluidas líneas vacías. `text` sigue el texto de cada línea. |
-| `marker`, `marker_color` | Fondo (`highlight`), subrayado ondulado (`sketch`) o `none`. Color hexadecimal opcional. |
-| `muted` | `true` atenúa las líneas fuera del rango activo. |
+| `coverage` | Use `block` for a full-width band, including blank lines, or `text` to follow the code. |
+| `marker` | Choose a background (`highlight`), a wavy underline or outline (`sketch`), or `none`. |
+| `marker_color` | Set a six-digit hex color for the marker. |
+| `muted` | Dim lines outside the active range. |
 
-## Parámetros · qué escribir en el QMD {#parametros}
+## Use a named code block {#parametros}
 
-Activa `filters: [codeblock]` en el YAML. Define el código y referencia su nombre desde el visor.
+Add `filters: [codeblock]` to the YAML, then refer to the source block by name.
 
 :::: {.qmd-example}
 ````markdown
-```{.python #ventas .codeblock-source}
-ventas = [12, 18, 30]
+```{.python #sales .codeblock-source}
+sales = [12, 18, 30]
 
-print(sum(ventas))
+print(sum(sales))
 ```
 
-::: {.codeblock chunk="ventas" coverage="block" number_lines="true"}
-- 1-3 Lee los importes y calcula el total.
-- 3 Suma los tres importes.
+::: {.codeblock chunk="sales" coverage="block" number_lines="true"}
+- 1-3 Read the amounts and calculate the total.
+- 3 Add the three amounts.
 :::
 ````
 ::::
 
-Cambia a `number_lines="false"` para ocultar la numeración.
+Set `number_lines="false"` to hide line numbers.
 
-## Resultado · bloque nombrado
+## Annotated output {#resultado-bloque-nombrado}
 
-```{.python #ventas .codeblock-source}
-ventas = [12, 18, 30]
+```{.python #sales .codeblock-source}
+sales = [12, 18, 30]
 
-print(sum(ventas))
+print(sum(sales))
 ```
 
-::: {.codeblock chunk="ventas" coverage="block" number_lines="true"}
-- 1-3 Lee los importes y calcula el total.
-- 3 Suma los tres importes.
+::: {.codeblock chunk="sales" coverage="block" number_lines="true"}
+- 1-3 Read the amounts and calculate the total.
+- 3 Add the three amounts.
 :::
 
-Codewindow está activo por defecto. Usa `codewindow="false"` para ocultar el marco o `annotation="below"` para mostrar la nota debajo.
+The frame is on by default. Use `codewindow="false"` to hide it or `annotation="tooltip"` to place the note beside the code.
