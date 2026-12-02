@@ -4,3 +4,10 @@
 .cb-viewer .cb-note { margin-block: 0.6em; }
 .cb-viewer .cb-trigger { position: absolute; width: 0; height: 0; }
 .cb-viewer button { margin-inline-end: 0.5em; }
+
+.cb-viewer .cb-window { overflow: hidden; border: 1px solid #c5c6c3; border-radius: 5px; background: var(--codewindow-bg, white); }
+.cb-viewer .cb-title { padding: 6px 12px; font: 400 16px/1.35 var(--r-main-font, sans-serif); }
+.cb-viewer .cb-window .cb-title { background: var(--codewindow-header-bg, #e3e4e2); border-bottom: 1px solid #d2d3d0; }
+.cb-viewer .cb-window div.sourceCode { margin: 0; }
+.cb-viewer[style] pre, .cb-viewer[style] pre code { font-size: var(--cb-code-size); }
+.cb-viewer pre code { max-height: none; overflow: visible; }
