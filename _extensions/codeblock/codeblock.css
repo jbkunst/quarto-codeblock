@@ -21,8 +21,6 @@
 .cb-viewer .cb-window .header {
   display: flex;
   background: var(--codewindow-header-bg, #e7ecee);
-  border-top-left-radius: var(--codewindow-radius, 10px);
-  border-top-right-radius: var(--codewindow-radius, 10px);
   padding-left: var(--codewindow-header-pad, 16px);
   gap: 16px;
   height: var(--codewindow-header-height, 32px);
@@ -76,7 +74,7 @@
 .cb-viewer .cb-window .header .file { font: 400 20px/1.2 "CB Plex Mono", monospace; color: #263338; }
 .cb-viewer .cb-window .textarea pre {
   width: 100%; box-sizing: border-box; max-height: min(676px, 75vh);
-  border: 1px solid #d9e1e3; border-radius: 14px; background: white;
+  border: 0; border-radius: 0; background: white;
 }
 .cb-viewer .cb-window pre code.sourceCode {
   display: block; box-sizing: border-box; padding: 12px 20px;
