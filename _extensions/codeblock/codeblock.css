@@ -11,3 +11,12 @@
 .cb-viewer .cb-window div.sourceCode { margin: 0; }
 .cb-viewer[style] pre, .cb-viewer[style] pre code { font-size: var(--cb-code-size); }
 .cb-viewer pre code { max-height: none; overflow: visible; }
+
+.cb-viewer[data-annotation="tooltip"] { position: relative; }
+.cb-viewer[data-annotation="tooltip"] .cb-note {
+  position: absolute; z-index: 3; right: 12px; width: max-content;
+  max-width: min(31em, 65%); box-sizing: border-box; margin: 0;
+  padding: 7px 12px; background: #303030; color: white; border-radius: 4px;
+  text-align: left; pointer-events: none;
+}
+.cb-note p { margin: 0; }

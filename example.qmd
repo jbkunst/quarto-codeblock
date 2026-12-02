@@ -1,6 +1,6 @@
 ---
 title: "Codeblock"
-subtitle: "Annotate a source file one range at a time."
+subtitle: "Annotated source in R and Python"
 format:
   revealjs:
     css: theme/silver.css
@@ -9,16 +9,34 @@ format:
 filters: [codeblock]
 ---
 
-## From data to a chart
+## Walk through an xplyr change
 
-::: {.codeblock file="examples/plot.R" codewindow="true" code_size="18"}
-- 1 Select the European countries.
-- 3-5 Draw the relationship between income and life expectancy.
+::: {.codeblock file="examples/horsepower.R" annotation="tooltip" codewindow="true" code_size="18"}
+- 1 Cap horsepower at 200. xplyr reports seven changed cars.
+- 3-4 Compare the two vectors to count the affected rows.
+- 6-7 Inspect the range before and after the cap.
 :::
 
-## Group Python statements by line range
+## Explain a widget below the code
 
-::: {.codeblock file="examples/orders.py" code_title="Order totals" codewindow="false" number_lines="false" code_size="22"}
-- 1-2 Pair each quantity with its unit price.
-- 4-5 Compute the total value of the orders.
+::: {.codeblock file="examples/scatter.R" annotation="below" codewindow="false" code_size="18"}
+- 3-4 Map temperature to the horizontal axis and pressure to the vertical axis.
+- 5-6 Label the chart and give the temperature unit.
+- 7 Show the pressure unit when the reader hovers over a point.
+:::
+
+## Follow a pandas chain without a frame
+
+::: {.codeblock file="examples/regional-sales.py" annotation="tooltip" codewindow="false" code_size="16"}
+- 3-8 Build one row per order, including returns.
+- 12-13 Exclude returns and calculate sales per order.
+- 14-15 Aggregate units and sales by region.
+- 16-17 Compute a weighted unit price and rank the regions.
+:::
+
+## Keep the explanation below a Python file
+
+::: {.codeblock file="examples/orders.py" annotation="below" codewindow="true" number_lines="false" code_size="18"}
+- 1-2 Pair the quantities with unit prices.
+- 4-5 Sum the sales across all orders.
 :::

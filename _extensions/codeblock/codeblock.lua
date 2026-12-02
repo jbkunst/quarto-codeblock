@@ -50,6 +50,9 @@ function Div(div)
   local content = {pandoc.Div(panel, pandoc.Attr("", {frame and "cb-window" or "cb-plain"}))}
   for _, step in ipairs(steps) do table.insert(content, step) end
   local viewer = pandoc.Attr(div.identifier, {"cb-viewer"})
+  local annotation = attrs.annotation or "below"
+  assert(annotation == "below" or annotation == "tooltip", "annotation must be below or tooltip")
+  viewer.attributes["data-annotation"] = annotation
   if attrs.code_size then
     local size = tonumber(attrs.code_size)
     assert(size and size > 0 and size < math.huge, "code_size must be positive pixels")

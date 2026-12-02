@@ -11,6 +11,25 @@
       code.replaceChildren(...lines.flatMap((line, index) => index ? ["\n", line] : [line]));
     }
     const notes = Array.from(root.querySelectorAll(".cb-note"));
+    const pane = root.querySelector("pre");
+    const tooltip = root.dataset.annotation === "tooltip";
+    function positionNote() {
+      const note = root.querySelector(".cb-note:not([hidden])");
+      const first = root.querySelector(".cb-mark");
+      if (!tooltip || !first || !note || !root.offsetWidth) return;
+      const bounds = root.getBoundingClientRect();
+      const scale = bounds.width / root.offsetWidth;
+      if (!scale) return;
+      const line = first.getBoundingClientRect();
+      const top = (line.top - bounds.top) / scale;
+      note.style.top = (top >= note.offsetHeight + 10
+        ? top - note.offsetHeight - 8
+        : (line.bottom - bounds.top) / scale + 8) + "px";
+    }
+    if (tooltip) {
+      pane.addEventListener("scroll", positionNote, {passive: true});
+      window.addEventListener("resize", positionNote);
+    }
     function show(step) {
       notes.forEach((note, i) => { note.hidden = i !== step; });
       const note = notes[step];
@@ -18,8 +37,12 @@
         !!note && i + 1 >= Number(note.dataset.first) && i + 1 <= Number(note.dataset.last)));
       const first = root.querySelector(".cb-mark");
       if (first) {
-        const pane = root.querySelector("pre");
-        pane.scrollTop += first.getBoundingClientRect().top - pane.getBoundingClientRect().top - pane.clientHeight / 3;
+        const bounds = pane.getBoundingClientRect();
+        if (bounds.height) {
+          pane.scrollTop += (first.getBoundingClientRect().top - bounds.top) *
+            pane.offsetHeight / bounds.height - pane.clientHeight / 3;
+        }
+        positionNote();
       }
     }
     const deck = window.Reveal;
@@ -31,7 +54,7 @@
         return trigger;
       });
       const sync = () => show(triggers.filter(n => n.classList.contains("visible")).length - 1);
-      for (const event of ["ready", "fragmentshown", "fragmenthidden", "slidechanged"])
+      for (const event of ["ready", "fragmentshown", "fragmenthidden", "slidechanged", "resize", "slidetransitionend"])
         deck.on(event, sync);
       if (deck.isReady()) deck.sync();
       sync();

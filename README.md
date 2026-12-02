@@ -10,7 +10,7 @@ For plain HTML, open `examples/standalone.html` directly. It loads the same Java
 
 ## Viewer options
 
-Set these attributes on each `.codeblock` div in the QMD. Both examples in `example.qmd` use the silver Reveal.js template from quarto-flipbook. Source files are read as text, so an R or Python runtime is unnecessary.
+Set these attributes on each `.codeblock` div in the QMD. The examples in `example.qmd` use the silver Reveal.js template from quarto-flipbook. Source files are read as text, so an R or Python runtime is unnecessary.
 
 | Attribute | Default | Purpose |
 |---|---|---|
@@ -19,4 +19,5 @@ Set these attributes on each `.codeblock` div in the QMD. Both examples in `exam
 | `code_size` | Document theme | Positive code font size in pixels |
 | `codewindow` | `false` | Show a framed viewer and filename |
 | `code_title` | Filename when framed | Customize the heading, including on a plain viewer |
+| `annotation` | `below` | Use `tooltip` for a note beside the active range, or `below` for a caption under the source. Both follow forward and backward navigation. |
 | `number_lines` | `true` | Display source line numbers. Annotation ranges always start at 1 |
