@@ -3,6 +3,9 @@ title: "Codeblock"
 subtitle: "Annotated source in R and Python"
 format:
   revealjs:
+    width: 1440
+    height: 810
+    margin: 0.025
     css: theme/silver.css
     transition: none
     center: false
@@ -20,8 +23,9 @@ filters: [codeblock]
 
 ::: {.codeblock file="examples/scatter.R" marker="sketch" coverage="text" annotation="below" codewindow="false" code_size="18"}
 - 3-4 Map temperature to the horizontal axis and pressure to the vertical axis.
-- 5-6 Label the chart and give the temperature unit.
-- 7 Show the pressure unit when the reader hovers over a point.
+- 5 Apply the Carbon theme.
+- 6-7 Label the chart and give the temperature unit.
+- 8 Show the pressure unit when the reader hovers over a point.
 :::
 
 ## Follow a pandas chain without a frame
@@ -47,7 +51,7 @@ filters: [codeblock]
 | `file` or `chunk` | Read a script or reuse a named block in this document. |
 | `annotation` | Place the note beside the code (`tooltip`) or underneath it (`below`). |
 | `codewindow`, `code_title` | Show the frame and label the file tab. |
-| `code_size`, `number_lines` | Set the code size in pixels and show or hide line numbers. |
+| `code_size`, `number_lines` | Use a number in slide pixels (e.g. `code_size="16"`). Toggle line numbers separately. |
 | `language` | Override the language used for syntax highlighting. |
 
 ## Highlight options {#parámetros-del-marcador .parameter-table .highlight-options}

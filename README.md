@@ -27,3 +27,5 @@ Set these attributes on each `.codeblock` div in the QMD. The examples in `examp
 | `number_lines` | `true` | Display source line numbers. Annotation ranges always start at 1 |
 
 Use `chunk="sales"` instead of `file` to display a fenced source block declared in the same document, e.g. `{.python #sales .codeblock-source}`. The source block is displayed only in the viewer. The framed viewer uses the single-file Codewindow tab and language icons from [Codewindow](https://github.com/EmilHvitfeldt/quarto-revealjs-codewindow), as in Flipbook.
+
+The example deck uses a 1440 × 810 (16:9) canvas. Use `code_size="16"` on a codeblock for 16 CSS pixels before Reveal scales the slide to the screen. Break long calls across source lines to keep their indentation readable.
