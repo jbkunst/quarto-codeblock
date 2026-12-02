@@ -76,7 +76,11 @@
   color: #314247; font: 400 var(--cb-code-size, 18px)/1.2222 "CB Plex Mono", monospace;
   white-space: pre; overflow: visible;
 }
-.cb-viewer .cb-window pre.numberSource code.sourceCode { padding-left: 4.1em; }
+.cb-viewer .cb-window pre.numberSource code.sourceCode { padding-left: 12px; }
+.cb-viewer .cb-window pre.numberSource code > .cb-line { left: 0; }
+.cb-viewer .cb-window pre.numberSource code > .cb-line > a:first-child::before {
+  left: 0; width: 2.5ch; padding: 0; margin-right: 1ch; text-align: right;
+}
 .cb-viewer pre.numberSource code > span > a:first-child::before { color: #a5afb2; opacity: 1; }
 .cb-viewer code .cb-anchor {
   position: relative; z-index: 1; float: right; margin: 2px 0 0 4px; padding: 0 .3em;
