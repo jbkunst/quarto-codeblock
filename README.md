@@ -21,7 +21,7 @@ Set these attributes on each `.codeblock` div in the QMD. The examples in `examp
 | `code_size` | 18 in a framed viewer | Positive code font size in pixels |
 | `codewindow` | `true` | Show a framed viewer and filename |
 | `code_title` | Filename when framed | Customize the heading, including on a plain viewer |
-| `animation` | `true` | Smoothly scroll to the active range. Use `false` for an instant jump. Respects reduced motion. |
+| `animation` | `true` | Smoothly scroll to the active range and fade in its light tooltip. Use `false` for an instant change. Respects reduced motion. |
 | `annotation` | `tooltip` | Use `tooltip` for a note beside the active range, or `below` for a caption under the source. Both follow forward and backward navigation. |
 | `marker` | `none` | Active range style: `highlight` (background), `highlighter` (hand-drawn fill), `sketch` (pen underline), or `none` |
 | `coverage` | `block` | One continuous full-width range (including blank lines), or `text` for each line’s content |

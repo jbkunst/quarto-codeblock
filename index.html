@@ -625,6 +625,15 @@ border: 1px solid #ced9dc; box-shadow: 0 8px 24px rgb(7 20 38 / 16%);
 font: 300 26px/1.3 "CB Plex Sans", sans-serif;
 text-align: left; pointer-events: none;
 }
+@keyframes cb-tooltip-in {
+from { opacity: 0; }
+to { opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+.cb-viewer[data-animation="true"][data-annotation="tooltip"] .cb-note:not([hidden]) {
+animation: cb-tooltip-in 200ms ease-out;
+}
+}
 .cb-note p { margin: 0; }
 
 .cb-viewer[data-coverage="block"] pre code { position: relative; display: block; isolation: isolate; }
@@ -1423,22 +1432,22 @@ Joshua Kunst
 <span id="cb1-20"><a href></a><span class="fu">shinyApp</span>(ui, server)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
-<div class="cb-note" data-first="3" data-last="4">
+<div class="cb-note" data-last="4" data-first="3">
 The UI defines what the visitor sees. Start with a page and a title.
 </div>
-<div class="cb-note" data-first="5" data-last="6">
+<div class="cb-note" data-last="6" data-first="5">
 The slider starts at 8 bins. Shiny makes its current value available as input$bins.
 </div>
-<div class="cb-note" data-first="7" data-last="7">
+<div class="cb-note" data-last="7" data-first="7">
 Reserve space on the page for a plot named histogram.
 </div>
-<div class="cb-note" data-first="10" data-last="11">
+<div class="cb-note" data-last="11" data-first="10">
 The server supplies that plot. The name in output$histogram matches the name in plotOutput().
 </div>
-<div class="cb-note" data-first="12" data-last="16">
+<div class="cb-note" data-last="16" data-first="12">
 Moving the slider changes the number of bin boundaries. Shiny reruns renderPlot() and redraws the histogram.
 </div>
-<div class="cb-note" data-first="20" data-last="20">
+<div class="cb-note" data-last="20" data-first="20">
 Start the app by passing its UI and server to shinyApp().
 </div>
 </div>
@@ -1462,10 +1471,10 @@ Start the app by passing its UI and server to shinyApp().
 <span id="cb2-7"><a href></a><span class="fu">range</span>(capped<span class="sc">$</span>hp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
-<div class="cb-note" data-first="1" data-last="4">
+<div class="cb-note" data-last="4" data-first="1">
 Cap horsepower and count the seven changed cars. The band includes the blank line.
 </div>
-<div class="cb-note" data-first="6" data-last="7">
+<div class="cb-note" data-last="7" data-first="6">
 Inspect the range before and after the cap.
 </div>
 </div>
@@ -1485,16 +1494,16 @@ Inspect the range before and after the cap.
 <span id="cb3-9"><a href></a></span>
 <span id="cb3-10"><a href></a><span class="fu">tail</span>(pressure, <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div class="cb-note" data-first="3" data-last="4">
+<div class="cb-note" data-last="4" data-first="3">
 Map temperature to the horizontal axis and pressure to the vertical axis.
 </div>
-<div class="cb-note" data-first="5" data-last="5">
+<div class="cb-note" data-last="5" data-first="5">
 Apply the Carbon theme.
 </div>
-<div class="cb-note" data-first="6" data-last="7">
+<div class="cb-note" data-last="7" data-first="6">
 Label the chart and give the temperature unit.
 </div>
-<div class="cb-note" data-first="8" data-last="8">
+<div class="cb-note" data-last="8" data-first="8">
 Show the pressure unit when the reader hovers over a point.
 </div>
 </div>
@@ -1522,16 +1531,16 @@ Show the pressure unit when the reader hovers over a point.
 <span id="cb4-17"><a href></a>    .sort_values(<span class="st">&quot;sales&quot;</span>, ascending<span class="op">=</span><span class="va">False</span>)</span>
 <span id="cb4-18"><a href></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div class="cb-note" data-first="3" data-last="8">
+<div class="cb-note" data-last="8" data-first="3">
 Build one row per order, including returns.
 </div>
-<div class="cb-note" data-first="12" data-last="13">
+<div class="cb-note" data-last="13" data-first="12">
 Exclude returns and calculate sales per order.
 </div>
-<div class="cb-note" data-first="14" data-last="15">
+<div class="cb-note" data-last="15" data-first="14">
 Aggregate units and sales by region.
 </div>
-<div class="cb-note" data-first="16" data-last="17">
+<div class="cb-note" data-last="17" data-first="16">
 Compute a weighted unit price and rank the regions.
 </div>
 </div>
@@ -1553,10 +1562,10 @@ Compute a weighted unit price and rank the regions.
 <span id="cb5-5"><a href aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">sum</span>(sales))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
-<div class="cb-note" data-first="1" data-last="2">
+<div class="cb-note" data-last="2" data-first="1">
 Pair the quantities with unit prices.
 </div>
-<div class="cb-note" data-first="4" data-last="5">
+<div class="cb-note" data-last="5" data-first="4">
 Sum the sales across all orders.
 </div>
 </div>
@@ -1673,10 +1682,10 @@ Sum the sales across all orders.
 <span id="cb7-3"><a href></a><span class="bu">print</span>(<span class="bu">sum</span>(sales))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
-<div class="cb-note" data-first="1" data-last="3">
+<div class="cb-note" data-last="3" data-first="1">
 Read the amounts and calculate the total.
 </div>
-<div class="cb-note" data-first="3" data-last="3">
+<div class="cb-note" data-last="3" data-first="3">
 Add the three amounts.
 </div>
 </div>
