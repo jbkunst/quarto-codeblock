@@ -443,10 +443,6 @@
   function init(root) {
     const code = root.querySelector("pre code");
     if (!code) return; // Inline reference samples have no source pane.
-    const size = document.createElement("small");
-    size.className = "cb-size";
-    size.textContent = "Code · " + getComputedStyle(code).fontSize;
-    root.firstElementChild.after(size);
     let lines = Array.from(code.children).filter(el => el.tagName === "SPAN");
     if (!lines.length) {
       lines = code.textContent.replace(/\n$/, "").split("\n").map(text => {
@@ -598,7 +594,7 @@ align-items: center;
 gap: 4px;
 }
 .cb-window .textarea { padding: 0; }
-.cb-viewer .cb-window div.sourceCode, .cb-viewer .cb-window pre { margin: 0; border: 0; box-shadow: none; background: transparent; }
+.cb-viewer .cb-window div.sourceCode, .cb-viewer .cb-window pre { border-radius: 0; margin: 0; border: 0; box-shadow: none; background: transparent; }
 .cb-viewer[style] pre, .cb-viewer[style] pre code { font-size: var(--cb-code-size, inherit); }
 .cb-viewer pre code { max-height: none; overflow: visible; }
 .cb-viewer[data-annotation="tooltip"] { position: relative; }
@@ -622,10 +618,6 @@ box-sizing: border-box; background: var(--cb-marker-color, #fff1ae);
 .cb-viewer[data-coverage="block"][data-marker="sketch"].cb-active pre code::before {
 background: transparent; border: 1.5px dashed var(--cb-marker-color, #777);
 border-radius: 5px 11px 6px 9px;
-}
-.reveal .slides .cb-size {
-display: block; margin: 4px 0 0; text-align: right;
-font: 400 12px/1.4 var(--r-main-font, sans-serif); color: #626a70;
 }
 .cb-viewer.cb-active[data-muted="true"] .cb-line:not(.cb-mark) span { color: inherit; }
 .cb-viewer .cb-window .header .file { font: 400 20px/1.2 "CB Plex Mono", monospace; color: #263338; }
@@ -1394,28 +1386,28 @@ margin-right: 0; }
 <span id="cb1-34"><a href></a><span class="fu">shinyApp</span>(ui, server)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
-<div class="cb-note" data-last="10" data-first="8">
+<div class="cb-note" data-first="8" data-last="10">
 Define the sidebar and the main area of the app.
 </div>
-<div class="cb-note" data-last="12" data-first="11">
+<div class="cb-note" data-first="11" data-last="12">
 Choose the forecast horizon in months.
 </div>
-<div class="cb-note" data-last="14" data-first="13">
+<div class="cb-note" data-first="13" data-last="14">
 Select the colour for the forecast line.
 </div>
-<div class="cb-note" data-last="19" data-first="16">
+<div class="cb-note" data-first="16" data-last="19">
 Reserve space for the plot inside the card.
 </div>
-<div class="cb-note" data-last="24" data-first="22">
+<div class="cb-note" data-first="22" data-last="24">
 Connect the plot output to the server.
 </div>
-<div class="cb-note" data-last="26" data-first="26">
+<div class="cb-note" data-first="26" data-last="26">
 Use the selected horizon to forecast the series.
 </div>
-<div class="cb-note" data-last="29" data-first="28">
+<div class="cb-note" data-first="28" data-last="29">
 Draw the forecast with the selected colour.
 </div>
-<div class="cb-note" data-last="34" data-first="34">
+<div class="cb-note" data-first="34" data-last="34">
 Run the app with its UI and server.
 </div>
 </div>
@@ -1439,10 +1431,10 @@ Run the app with its UI and server.
 <span id="cb2-7"><a href></a><span class="fu">range</span>(capped<span class="sc">$</span>hp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
-<div class="cb-note" data-last="4" data-first="1">
+<div class="cb-note" data-first="1" data-last="4">
 Cap horsepower and count the seven changed cars. The band includes the blank line.
 </div>
-<div class="cb-note" data-last="7" data-first="6">
+<div class="cb-note" data-first="6" data-last="7">
 Inspect the range before and after the cap.
 </div>
 </div>
@@ -1462,16 +1454,16 @@ Inspect the range before and after the cap.
 <span id="cb3-9"><a href></a></span>
 <span id="cb3-10"><a href></a><span class="fu">tail</span>(pressure, <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div class="cb-note" data-last="4" data-first="3">
+<div class="cb-note" data-first="3" data-last="4">
 Map temperature to the horizontal axis and pressure to the vertical axis.
 </div>
-<div class="cb-note" data-last="5" data-first="5">
+<div class="cb-note" data-first="5" data-last="5">
 Apply the Carbon theme.
 </div>
-<div class="cb-note" data-last="7" data-first="6">
+<div class="cb-note" data-first="6" data-last="7">
 Label the chart and give the temperature unit.
 </div>
-<div class="cb-note" data-last="8" data-first="8">
+<div class="cb-note" data-first="8" data-last="8">
 Show the pressure unit when the reader hovers over a point.
 </div>
 </div>
@@ -1499,16 +1491,16 @@ Show the pressure unit when the reader hovers over a point.
 <span id="cb4-17"><a href></a>    .sort_values(<span class="st">&quot;sales&quot;</span>, ascending<span class="op">=</span><span class="va">False</span>)</span>
 <span id="cb4-18"><a href></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div class="cb-note" data-last="8" data-first="3">
+<div class="cb-note" data-first="3" data-last="8">
 Build one row per order, including returns.
 </div>
-<div class="cb-note" data-last="13" data-first="12">
+<div class="cb-note" data-first="12" data-last="13">
 Exclude returns and calculate sales per order.
 </div>
-<div class="cb-note" data-last="15" data-first="14">
+<div class="cb-note" data-first="14" data-last="15">
 Aggregate units and sales by region.
 </div>
-<div class="cb-note" data-last="17" data-first="16">
+<div class="cb-note" data-first="16" data-last="17">
 Compute a weighted unit price and rank the regions.
 </div>
 </div>
@@ -1530,10 +1522,10 @@ Compute a weighted unit price and rank the regions.
 <span id="cb5-5"><a href aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">sum</span>(sales))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
-<div class="cb-note" data-last="2" data-first="1">
+<div class="cb-note" data-first="1" data-last="2">
 Pair the quantities with unit prices.
 </div>
-<div class="cb-note" data-last="5" data-first="4">
+<div class="cb-note" data-first="4" data-last="5">
 Sum the sales across all orders.
 </div>
 </div>
@@ -1646,10 +1638,10 @@ Sum the sales across all orders.
 <span id="cb7-3"><a href></a><span class="bu">print</span>(<span class="bu">sum</span>(sales))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
-<div class="cb-note" data-last="3" data-first="1">
+<div class="cb-note" data-first="1" data-last="3">
 Read the amounts and calculate the total.
 </div>
-<div class="cb-note" data-last="3" data-first="3">
+<div class="cb-note" data-first="3" data-last="3">
 Add the three amounts.
 </div>
 </div>
