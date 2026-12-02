@@ -6,4 +6,15 @@ Run `quarto render example.qmd` from the repository root. In the presentation, t
 
 For plain HTML, open `examples/standalone.html` directly. It loads the same JavaScript and CSS, with native buttons for navigation. This path requires neither Quarto nor Reveal.js.
 
-The course implementation remains the visual reference. Before replacing it, compare the App 06 review at classroom viewport sizes, including syntax colors, file tab, soft line numbers, tooltip placement, five ranges and scroll on forward and backward navigation.
+## Viewer options
+
+Set these attributes on each `.codeblock` div in the QMD. Both examples in `example.qmd` use the silver Reveal.js template from quarto-flipbook. Source files are read as text, so an R or Python runtime is unnecessary.
+
+| Attribute | Default | Purpose |
+|---|---|---|
+| `file` | Required | Source file to annotate |
+| `language` | File extension | Override syntax highlighting, e.g. `python` for a script without a suffix |
+| `code_size` | Document theme | Positive code font size in pixels |
+| `codewindow` | `false` | Show a framed viewer and filename |
+| `code_title` | Filename when framed | Customize the heading, including on a plain viewer |
+| `number_lines` | `true` | Display source line numbers. Annotation ranges always start at 1 |

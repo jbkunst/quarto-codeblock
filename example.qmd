@@ -1,12 +1,24 @@
 ---
 title: "Codeblock"
-format: revealjs
+subtitle: "Annotate a source file one range at a time."
+format:
+  revealjs:
+    css: theme/silver.css
+    transition: none
+    center: false
 filters: [codeblock]
 ---
 
 ## From data to a chart
 
-::: {.codeblock file="examples/plot.R" language="r"}
+::: {.codeblock file="examples/plot.R" codewindow="true" code_size="18"}
 - 1 Select the European countries.
 - 3-5 Draw the relationship between income and life expectancy.
+:::
+
+## Group Python statements by line range
+
+::: {.codeblock file="examples/orders.py" code_title="Order totals" codewindow="false" number_lines="false" code_size="22"}
+- 1-2 Pair each quantity with its unit price.
+- 4-5 Compute the total value of the orders.
 :::
