@@ -3,14 +3,12 @@
 
 .cb-viewer pre { max-height: 55vh; overflow: auto; }
 .cb-viewer .cb-mark { background: var(--cb-marker-color, #fff1ae); }
-.cb-viewer[data-marker="sketch"] .cb-mark {
+.cb-viewer:is([data-marker="sketch"], [data-marker="highlighter"], [data-marker="none"]) .cb-mark {
   background: transparent;
-  text-decoration: underline wavy var(--cb-marker-color, #777);
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 3px;
 }
-.cb-viewer[data-marker="none"] .cb-mark { background: transparent; }
-.cb-viewer.cb-active[data-muted="true"] .cb-line:not(.cb-mark) { opacity: var(--cb-muted-opacity, 1); color: #849095; }
+.cb-viewer.cb-active[data-muted="true"] .cb-line:not(.cb-mark) > .cb-ink {
+  opacity: var(--cb-muted-opacity, .35);
+}
 .cb-viewer .cb-note[hidden] { display: none; }
 .cb-viewer .cb-note { margin-block: 0.6em; }
 .cb-viewer .cb-trigger { position: absolute; width: 0; height: 0; }
@@ -60,12 +58,30 @@
   inset-inline: 0; top: var(--cb-block-top); height: var(--cb-block-height);
   box-sizing: border-box; background: var(--cb-marker-color, #fff1ae);
 }
-.cb-viewer[data-coverage="block"][data-marker="sketch"].cb-active pre code::before {
-  background: transparent; border: 1.5px dashed var(--cb-marker-color, #777);
-  border-radius: 5px 11px 6px 9px;
+/* Stretch a single pen stroke across the selection, with tapered ends. */
+.cb-viewer[data-marker="sketch"] {
+  --cb-stroke: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 8' preserveAspectRatio='none'%3E%3Cpath d='M1 5.6 Q21 2.1 50 3.2 T100 3.3 Q132 2 159 3.1 Q148 4.5 122 4.6 T66 5.3 Q32 4.2 2 6.7 Z'/%3E%3C/svg%3E");
+  --cb-ink-color: var(--cb-marker-color, #686868);
 }
-
-.cb-viewer.cb-active[data-muted="true"] .cb-line:not(.cb-mark) span { color: inherit; }
+.cb-viewer[data-marker="highlighter"] {
+  --cb-stroke: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 24' preserveAspectRatio='none'%3E%3Cpath opacity='.76' d='M2 4 Q34 2 69 3 T121 2 L159 2.7 L157 19.8 Q135 21.6 99 20.7 T42 22 L.8 21 Z'/%3E%3Cpath opacity='.32' d='M3 3 Q44 4 83 2.5 T158 1.8 L156 19 Q119 20.2 82 19.6 T1 21 Z'/%3E%3C/svg%3E");
+  --cb-ink-color: var(--cb-marker-color, #ffe47a);
+}
+.cb-viewer:is([data-marker="sketch"], [data-marker="highlighter"]):not([data-coverage="block"]) .cb-mark > .cb-ink {
+  position: relative; isolation: isolate;
+}
+.cb-viewer:is([data-marker="sketch"], [data-marker="highlighter"]):not([data-coverage="block"]) .cb-mark > .cb-ink::before,
+.cb-viewer:is([data-marker="sketch"], [data-marker="highlighter"])[data-coverage="block"].cb-active pre code::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  background: var(--cb-ink-color); mask: var(--cb-stroke) center / 100% 100% no-repeat;
+}
+.cb-viewer:not([data-coverage="block"]) .cb-mark > .cb-ink::before { inset: -.02em -.08em; }
+.cb-viewer[data-marker="sketch"]:not([data-coverage="block"]) .cb-mark > .cb-ink::before {
+  top: auto; bottom: -.09em; height: .28em;
+}
+.cb-viewer[data-marker="sketch"][data-coverage="block"].cb-active pre code::before {
+  top: calc(var(--cb-block-top) + var(--cb-block-height) - .22em); height: .28em;
+}
 .cb-viewer .cb-window .header .file { font: 400 20px/1.2 "CB Plex Mono", monospace; color: #263338; }
 .cb-viewer .cb-window .textarea pre {
   width: 100%; box-sizing: border-box; max-height: min(676px, 75vh);

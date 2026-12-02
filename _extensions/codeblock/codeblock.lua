@@ -80,12 +80,17 @@ local function viewer(div)
   assert(coverage == "block" or coverage == "text", "coverage must be block or text")
   viewer.attributes["data-coverage"] = coverage
   local marker = attrs.marker or "none"
-  assert(marker == "highlight" or marker == "sketch" or marker == "none",
-    "marker must be highlight, sketch or none")
+  assert(marker == "highlight" or marker == "highlighter" or marker == "sketch" or marker == "none",
+    "marker must be highlight, highlighter, sketch or none")
   viewer.attributes["data-marker"] = marker
   viewer.attributes["data-muted"] = tostring(enabled(attrs, "muted", true))
   viewer.attributes["data-animation"] = tostring(enabled(attrs, "animation", true))
   local styles = {}
+  if attrs.muted_opacity then
+    local opacity = tonumber(attrs.muted_opacity)
+    assert(opacity and opacity >= 0 and opacity <= 1, "muted_opacity must be between 0 and 1")
+    table.insert(styles, "--cb-muted-opacity:" .. tostring(opacity))
+  end
   if attrs.marker_color then
     assert(attrs.marker_color:match("^#%x%x%x%x%x%x$"), "marker_color must be a six-digit hex color")
     table.insert(styles, "--cb-marker-color:" .. attrs.marker_color)

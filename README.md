@@ -23,10 +23,11 @@ Set these attributes on each `.codeblock` div in the QMD. The examples in `examp
 | `code_title` | Filename when framed | Customize the heading, including on a plain viewer |
 | `animation` | `true` | Smoothly scroll to the active range. Use `false` for an instant jump. Respects reduced motion. |
 | `annotation` | `tooltip` | Use `tooltip` for a note beside the active range, or `below` for a caption under the source. Both follow forward and backward navigation. |
-| `marker` | `none` | Active range style: `highlight` (background), `sketch` (wavy underline), or `none` |
+| `marker` | `none` | Active range style: `highlight` (background), `highlighter` (hand-drawn fill), `sketch` (pen underline), or `none` |
 | `coverage` | `block` | One continuous full-width range (including blank lines), or `text` for each line’s content |
 | `marker_color` | Theme | Six-digit hex, e.g. `#FFE58A`, or set `--cb-marker-color` in CSS |
-| `muted` | `true` | Use gray text for inactive lines and retain syntax colors in the selected range |
+| `muted` | `true` | Fade inactive code while preserving syntax colors |
+| `muted_opacity` | `0.35` | Opacity of inactive code from 0 to 1 when muting is enabled |
 | `number_lines` | `true` | Display source line numbers. Annotation ranges always start at 1 |
 
 ### How marker and coverage work together
@@ -34,10 +35,11 @@ Set these attributes on each `.codeblock` div in the QMD. The examples in `examp
 | Marker | `coverage="text"` | `coverage="block"` |
 |---|---|---|
 | `highlight` | Fill behind each selected line’s text | One filled band across the panel, including blank lines |
-| `sketch` | Wavy underline beneath the text | Dashed outline around the whole range |
+| `highlighter` | Translucent yellow marker stroke behind the text | One hand-drawn fill across the range |
+| `sketch` | Tapered pen stroke beneath the text | One underline beneath the whole range |
 | `none` (default) | No mark | No mark |
 
-`muted="true"` independently grays out inactive lines. With the default `marker="none"`, the selected lines keep their syntax colors and coverage has no visible effect.
+`muted="true"` independently fades inactive lines. With the default `marker="none"`, the selected lines keep their syntax colors and coverage has no visible effect.
 
 Use `chunk="sales"` instead of `file` to display a fenced source block declared in the same document, e.g. `{.python #sales .codeblock-source}`. The source block is displayed only in the viewer. The framed viewer uses the single-file Codewindow tab and language icons from [Codewindow](https://github.com/EmilHvitfeldt/quarto-revealjs-codewindow), as in Flipbook.
 

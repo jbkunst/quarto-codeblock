@@ -11,7 +11,16 @@
       });
       code.replaceChildren(...lines.flatMap((line, index) => index ? ["\n", line] : [line]));
     }
-    lines.forEach(line => line.classList.add("cb-line"));
+    lines.forEach(line => {
+      line.classList.add("cb-line");
+      const ink = document.createElement("span");
+      ink.className = "cb-ink";
+      const gutter = line.firstElementChild?.matches("a:first-child") ? line.firstElementChild : null;
+      for (const node of Array.from(line.childNodes)) {
+        if (node !== gutter) ink.append(node);
+      }
+      line.append(ink);
+    });
     const notes = Array.from(root.querySelectorAll(".cb-note"));
     const pane = root.querySelector("pre");
     const tooltip = root.dataset.annotation === "tooltip";
