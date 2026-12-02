@@ -1,5 +1,7 @@
 # quarto-codeblock
 
+[Open the R and Python presentation](https://jkunst.com/quarto-codeblock/)
+
 A prototype for walking through a source file one range at a time. A single copy of the source stays visible, with a numbered-line range and an accompanying note for each step.
 
 Run `quarto render example.qmd` from the repository root. In the presentation, the arrow keys advance and reverse the annotations. The Lua filter reads the source relative to the render directory, checks each range against its length and emits the viewer. Use a single line number or an inclusive range.
