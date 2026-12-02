@@ -1,6 +1,9 @@
 ---
 title: "Codeblock"
-subtitle: "Annotated source in R and Python"
+subtitle: "Guide readers through R or Python source, one annotated range at a time."
+author:
+  - name: Joshua Kunst
+    affiliation: "[github.com/jbkunst/quarto-codeblock](https://github.com/jbkunst/quarto-codeblock)"
 format:
   revealjs:
     width: 1440
