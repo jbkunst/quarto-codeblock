@@ -56,23 +56,30 @@
       pane.addEventListener("scroll", positionNote, {passive: true});
       window.addEventListener("resize", positionNote);
     }
-    function show(step) {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    function show(step, animate = false) {
       notes.forEach((note, i) => { note.hidden = i !== step; });
       anchors.forEach((button, i) => button.setAttribute("aria-pressed", String(i === step)));
       const note = notes[step];
       root.classList.toggle("cb-active", !!note);
       lines.forEach((line, i) => line.classList.toggle("cb-mark",
         !!note && i + 1 >= Number(note.dataset.first) && i + 1 <= Number(note.dataset.last)));
-      const first = root.querySelector(".cb-mark");
-      if (first) {
-        const bounds = pane.getBoundingClientRect();
-        if (bounds.height) {
-          pane.scrollTop += (first.getBoundingClientRect().top - bounds.top) *
-            pane.offsetHeight / bounds.height - pane.clientHeight / 3;
+      const bounds = pane.getBoundingClientRect();
+      if (bounds.height && pane.offsetHeight) {
+        let top = 0;
+        if (note) {
+          const first = lines[Number(note.dataset.first) - 1].getBoundingClientRect();
+          const last = lines[Number(note.dataset.last) - 1].getBoundingClientRect();
+          const scale = bounds.height / pane.offsetHeight;
+          const height = Math.min((last.bottom - first.top) / scale, pane.clientHeight);
+          top = pane.scrollTop + (first.top - bounds.top) / scale - pane.clientTop
+            - (pane.clientHeight - height) / 2;
         }
-        positionBlock();
-        positionNote();
+        const smooth = animate && root.dataset.animation !== "false" && !reducedMotion.matches;
+        pane.scrollTo({top, behavior: smooth ? "smooth" : "instant"});
       }
+      positionBlock();
+      positionNote();
     }
     const deck = window.Reveal;
     if (deck && root.closest(".reveal .slides")) {
@@ -86,7 +93,11 @@
         const {h, v} = deck.getIndices(root.closest("section"));
         deck.slide(h, v, Number(triggers[i].dataset.fragmentIndex));
       }));
-      const sync = () => show(triggers.filter(n => n.classList.contains("visible")).length - 1);
+      const sync = event => {
+        const fragment = event?.type === "fragmentshown" || event?.type === "fragmenthidden";
+        if (fragment && !root.contains(event.fragment)) return;
+        show(triggers.filter(n => n.classList.contains("visible")).length - 1, fragment);
+      };
       for (const event of ["ready", "fragmentshown", "fragmenthidden", "slidechanged", "resize", "slidetransitionend"])
         deck.on(event, sync);
       if (deck.isReady()) deck.sync();
@@ -99,8 +110,9 @@
       back.setAttribute("aria-label", "Previous step");
       next.setAttribute("aria-label", "Next step");
       function go(value) {
+        const changed = step !== value;
         step = value;
-        show(step);
+        show(step, changed);
         back.disabled = step < 0;
         next.disabled = step === notes.length - 1;
       }

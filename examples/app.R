@@ -1,34 +1,20 @@
 library(shiny)
-library(bslib)
-library(forecast)
 
-pasajeros <- read.csv("https://jkunst.com/shiny-visualizacion-de-datos-con-R/2026/datos/passengers.csv")
-serie <- ts(pasajeros$internacional, start = c(2010, 1), frequency = 12)
-
-ui <- page_sidebar(
-  title = "Pasajeros aéreos",
-  sidebar = sidebar(
-    sliderInput("horizonte", "Meses de pronóstico",
-                min = 6, max = 48, value = 12, step = 6, ticks = TRUE),
-    selectInput("color", "Color",
-                c("Azul" = "steelblue", "Coral" = "coral3", "Verde" = "seagreen"))
-  ),
-  card(
-    card_header("Pasajeros y pronóstico"),
-    plotOutput("serie")
-  )
+ui <- fluidPage(
+  titlePanel("Iris petal lengths"),
+  sliderInput("bins", "Histogram bins",
+              min = 3, max = 20, value = 8),
+  plotOutput("histogram")
 )
 
 server <- function(input, output, session) {
-
-  output$serie <- renderPlot({
-
-    pronostico <- forecast(serie, h = input$horizonte)
-
-    plot(pronostico, fcol = input$color, flwd = 4, shadecols = grey(c(.94, .85)),
-         xlab = "Año", ylab = "Pasajeros")
+  output$histogram <- renderPlot({
+    lengths <- iris$Petal.Length
+    breaks <- seq(min(lengths), max(lengths),
+                  length.out = input$bins + 1)
+    hist(lengths, breaks = breaks,
+         main = NULL, xlab = "Petal length (cm)")
   })
-
 }
 
 shinyApp(ui, server)

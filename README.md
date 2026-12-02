@@ -4,7 +4,7 @@
 
 A prototype for walking through a source file one range at a time. A single copy of the source stays visible, with a numbered-line range and an accompanying note for each step.
 
-[App 01 · Review](https://jkunst.com/quarto-codeblock/#/app-01-repaso) uses the defaults. Click a numbered marker or advance with the arrow keys to keep its range in syntax colour, mute the other lines and show a light tooltip. The extension includes the frame, fonts and annotation styles.
+[How a Shiny app works](https://jkunst.com/quarto-codeblock/#/app-01-repaso) uses the defaults. Click a numbered marker or advance with the arrow keys to keep its range in syntax colour, mute the other lines and show a light tooltip. The extension includes the frame, fonts and annotation styles.
 
 Run `quarto render example.qmd` from the repository root. In the presentation, the arrow keys advance and reverse the annotations. The Lua filter reads the source relative to the render directory, checks each range against its length and emits the viewer. Use a single line number or an inclusive range.
 
@@ -21,6 +21,7 @@ Set these attributes on each `.codeblock` div in the QMD. The examples in `examp
 | `code_size` | 18 in a framed viewer | Positive code font size in pixels |
 | `codewindow` | `true` | Show a framed viewer and filename |
 | `code_title` | Filename when framed | Customize the heading, including on a plain viewer |
+| `animation` | `true` | Smoothly scroll to the active range. Use `false` for an instant jump. Respects reduced motion. |
 | `annotation` | `tooltip` | Use `tooltip` for a note beside the active range, or `below` for a caption under the source. Both follow forward and backward navigation. |
 | `marker` | `none` | Active range style: `highlight` (background), `sketch` (wavy underline), or `none` |
 | `coverage` | `block` | One continuous full-width range (including blank lines), or `text` for each line’s content |

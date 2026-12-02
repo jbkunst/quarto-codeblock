@@ -84,6 +84,7 @@ local function viewer(div)
     "marker must be highlight, sketch or none")
   viewer.attributes["data-marker"] = marker
   viewer.attributes["data-muted"] = tostring(enabled(attrs, "muted", true))
+  viewer.attributes["data-animation"] = tostring(enabled(attrs, "animation", true))
   local styles = {}
   if attrs.marker_color then
     assert(attrs.marker_color:match("^#%x%x%x%x%x%x$"), "marker_color must be a six-digit hex color")

@@ -12,17 +12,15 @@ format:
 filters: [codeblock]
 ---
 
-## App 01 · Review {#app-01-repaso}
+## How a Shiny app works {#app-01-repaso}
 
 ::: {.codeblock file="examples/app.R"}
-- 8-10 Define the sidebar and the main area of the app.
-- 11-12 Choose the forecast horizon in months.
-- 13-14 Select the colour for the forecast line.
-- 16-19 Reserve space for the plot inside the card.
-- 22-24 Connect the plot output to the server.
-- 26 Use the selected horizon to forecast the series.
-- 28-29 Draw the forecast with the selected colour.
-- 34 Run the app with its UI and server.
+- 3-4 The UI defines what the visitor sees. Start with a page and a title.
+- 5-6 The slider starts at 8 bins. Shiny makes its current value available as input$bins.
+- 7 Reserve space on the page for a plot named histogram.
+- 10-11 The server supplies that plot. The name in output$histogram matches the name in plotOutput().
+- 12-16 Moving the slider changes the number of bin boundaries. Shiny reruns renderPlot() and redraws the histogram.
+- 20 Start the app by passing its UI and server to shinyApp().
 :::
 
 ## Walk through an xplyr change
@@ -62,6 +60,7 @@ filters: [codeblock]
 | Option | What it controls |
 |---|---|
 | `file` or `chunk` | Read a script or reuse a named block in this document. |
+| `animation` | Scroll smoothly to the active range (default), or use `animation="false"` to jump. |
 | `annotation` | Place the note beside the code (`tooltip`) or underneath it (`below`). |
 | `codewindow`, `code_title` | Show the frame and label the file tab. |
 | `code_size`, `number_lines` | Use a number in slide pixels (e.g. `code_size="16"`). Toggle line numbers separately. |
