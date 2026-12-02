@@ -71,3 +71,17 @@
   font: 400 .82em/1.35 var(--r-code-font);
   color: inherit;
 }
+
+.reveal .slides .highlight-options col:first-child { width: 20% !important; }
+.reveal .slides .highlight-options col:nth-child(2) { width: 46% !important; }
+.reveal .slides .highlight-options col:last-child { width: 34% !important; }
+.highlight-options .sample-row {
+  display: grid;
+  grid-template-columns: 4.3em 1fr;
+  align-items: center;
+  gap: .4em;
+  margin-block: .15em;
+}
+.reveal .highlight-options .sample-row small { font-size: .65em; color: #475862; }
+.reveal .highlight-options .sample-row code { line-height: 1.45; white-space: nowrap; }
+.highlight-options .sample-band { display: block; }

@@ -1,6 +1,7 @@
 (() => {
   function init(root) {
     const code = root.querySelector("pre code");
+    if (!code) return; // Inline reference samples have no source pane.
     let lines = Array.from(code.children).filter(el => el.tagName === "SPAN");
     if (!lines.length) {
       lines = code.textContent.replace(/\n$/, "").split("\n").map(text => {
