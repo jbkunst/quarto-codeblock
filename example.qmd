@@ -11,7 +11,7 @@ filters: [codeblock]
 
 ## Walk through an xplyr change
 
-::: {.codeblock file="examples/horsepower.R" annotation="tooltip" coverage="block" marker_color="#DEE9F2" codewindow="true" code_size="18"}
+::: {.codeblock file="examples/horsepower.R" annotation="tooltip" coverage="block" muted="true" codewindow="true" code_size="18"}
 - 1-4 Cap horsepower and count the seven changed cars. The band includes the blank line.
 - 6-7 Inspect the range before and after the cap.
 :::

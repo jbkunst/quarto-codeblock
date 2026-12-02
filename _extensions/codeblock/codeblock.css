@@ -13,30 +13,30 @@
 .cb-viewer .cb-trigger { position: absolute; width: 0; height: 0; }
 .cb-viewer button { margin-inline-end: 0.5em; }
 
-.cb-viewer .cb-window { overflow: hidden; border: 1px solid #c5c6c3; border-radius: 5px; background: var(--codewindow-bg, white); }
+.cb-viewer .cb-window { overflow: hidden; border: 0; box-shadow: none; border-radius: var(--codewindow-radius, 8px); background: var(--codewindow-bg, white); }
 .cb-viewer .cb-title { padding: 6px 12px; font: 400 16px/1.35 var(--r-main-font, sans-serif); }
 .cb-viewer .cb-window .header {
   display: flex;
-  background: var(--codewindow-header-bg, #e2e8f0);
-  border-top-left-radius: var(--codewindow-radius, 10px);
-  border-top-right-radius: var(--codewindow-radius, 10px);
-  padding-left: var(--codewindow-header-pad, 16px);
+  background: var(--codewindow-header-bg, #e9ecef);
+  border-top-left-radius: var(--codewindow-radius, 8px);
+  border-top-right-radius: var(--codewindow-radius, 8px);
+  padding-left: var(--codewindow-header-pad, 12px);
   gap: 16px;
   height: var(--codewindow-header-height, 30px);
 }
 .cb-viewer .cb-window .header .file {
   margin-top: 5px;
-  padding-left: var(--codewindow-tab-padding, 20px);
-  padding-right: var(--codewindow-tab-padding, 20px);
+  padding-left: var(--codewindow-tab-padding, 14px);
+  padding-right: var(--codewindow-tab-padding, 14px);
   display: flex;
   background: var(--codewindow-tab-active-bg, var(--codewindow-bg, white));
-  border-radius: var(--codewindow-tab-radius, 10px 10px 0 0);
-  height: 90%;
+  border-radius: var(--codewindow-tab-radius, 8px 8px 0 0);
+  align-self: stretch;
   align-items: center;
   gap: 4px;
 }
 .cb-window .textarea { padding: 10px; }
-.cb-viewer .cb-window div.sourceCode { margin: 0; }
+.cb-viewer .cb-window div.sourceCode, .cb-viewer .cb-window pre { margin: 0; border: 0; box-shadow: none; background: transparent; }
 .cb-viewer[style] pre, .cb-viewer[style] pre code { font-size: var(--cb-code-size, inherit); }
 .cb-viewer pre code { max-height: none; overflow: visible; }
 

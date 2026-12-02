@@ -552,30 +552,30 @@ text-underline-offset: 3px;
 .cb-viewer .cb-note { margin-block: 0.6em; }
 .cb-viewer .cb-trigger { position: absolute; width: 0; height: 0; }
 .cb-viewer button { margin-inline-end: 0.5em; }
-.cb-viewer .cb-window { overflow: hidden; border: 1px solid #c5c6c3; border-radius: 5px; background: var(--codewindow-bg, white); }
+.cb-viewer .cb-window { overflow: hidden; border: 0; box-shadow: none; border-radius: var(--codewindow-radius, 8px); background: var(--codewindow-bg, white); }
 .cb-viewer .cb-title { padding: 6px 12px; font: 400 16px/1.35 var(--r-main-font, sans-serif); }
 .cb-viewer .cb-window .header {
 display: flex;
-background: var(--codewindow-header-bg, #e2e8f0);
-border-top-left-radius: var(--codewindow-radius, 10px);
-border-top-right-radius: var(--codewindow-radius, 10px);
-padding-left: var(--codewindow-header-pad, 16px);
+background: var(--codewindow-header-bg, #e9ecef);
+border-top-left-radius: var(--codewindow-radius, 8px);
+border-top-right-radius: var(--codewindow-radius, 8px);
+padding-left: var(--codewindow-header-pad, 12px);
 gap: 16px;
 height: var(--codewindow-header-height, 30px);
 }
 .cb-viewer .cb-window .header .file {
 margin-top: 5px;
-padding-left: var(--codewindow-tab-padding, 20px);
-padding-right: var(--codewindow-tab-padding, 20px);
+padding-left: var(--codewindow-tab-padding, 14px);
+padding-right: var(--codewindow-tab-padding, 14px);
 display: flex;
 background: var(--codewindow-tab-active-bg, var(--codewindow-bg, white));
-border-radius: var(--codewindow-tab-radius, 10px 10px 0 0);
-height: 90%;
+border-radius: var(--codewindow-tab-radius, 8px 8px 0 0);
+align-self: stretch;
 align-items: center;
 gap: 4px;
 }
 .cb-window .textarea { padding: 10px; }
-.cb-viewer .cb-window div.sourceCode { margin: 0; }
+.cb-viewer .cb-window div.sourceCode, .cb-viewer .cb-window pre { margin: 0; border: 0; box-shadow: none; background: transparent; }
 .cb-viewer[style] pre, .cb-viewer[style] pre code { font-size: var(--cb-code-size, inherit); }
 .cb-viewer pre code { max-height: none; overflow: visible; }
 .cb-viewer[data-annotation="tooltip"] { position: relative; }
@@ -721,51 +721,32 @@ code span.wa { color: #5e5e5e; font-style: italic; }
 --r-main-font-size: 22px;
 --r-main-color: #303030;
 --r-heading-color: #262626;
---r-background-color: #f6f6f6;
+--r-background-color: #f7f8fa;
 --r-link-color: #404040;
 --r-link-color-hover: #171717;
 --r-selection-background-color: #ddd;
 --r-heading-font-weight: 300;
 }
-.reveal-viewport { background: #f6f6f6; }
+.reveal-viewport { background: #f7f8fa; }
 .reveal { font: 300 22px/1.55 var(--r-main-font); color: #303030; }
 .reveal .slides section { text-align: left; }
 .reveal .slides #title-slide { text-align: left; }
-.reveal .slides #title-slide h1.title { font: 300 39px/1.18 var(--r-main-font); letter-spacing: -.045em; margin: 0 0 20px; }
-.reveal .slides #title-slide .subtitle { max-width: 48em; font: 300 19px/1.65 var(--r-main-font); color: #535353; }
-.reveal .slides section h2 { font: 300 29px/1.25 var(--r-main-font); letter-spacing: -.04em; margin: 0 0 28px; padding: 0 0 15px; border-bottom: 1px solid #ccc; }
+.reveal .slides #title-slide h1.title { font: 300 78px/1.18 var(--r-main-font); letter-spacing: -.045em; margin: 0 0 20px; }
+.reveal .slides #title-slide .subtitle { max-width: 48em; font: 300 38px/1.3 var(--r-main-font); color: #535353; }
+.reveal .slides section h2 { font: 300 29px/1.25 var(--r-main-font); letter-spacing: -.04em; margin: 0 0 28px; padding: 0 0 15px; }
 .reveal .controls, .reveal .progress, .reveal .slide-menu-button a { color: #555; }
 .reveal .slide-menu-button svg { filter: grayscale(1); }
-.reveal .cb-viewer, .reveal .flipbook { --codewindow-bg: #fff; --codewindow-header-bg: #ededed; }
 .reveal .flipbook .fb-panel { font: 300 17px/1.55 var(--r-main-font); }
 .reveal .cb-viewer pre, .reveal .flipbook .fb-panel:first-child pre { font: 400 17px/1.55 var(--r-code-font); }
 .reveal .cb-viewer pre code, .reveal .flipbook .fb-panel:first-child pre code { font-family: var(--r-code-font); }
 .reveal .cb-viewer pre code span, .reveal .flipbook .fb-panel:first-child code span { color: #333; font-weight: 400; }
 .reveal .cb-viewer pre code span.co, .reveal .flipbook .fb-panel:first-child code span.co { color: #626262; }
-.reveal .cb-viewer { --cb-marker-color: #d4d4d4; }
+.reveal .cb-viewer { --cb-marker-color: #fff2b8; }
 .reveal .cb-viewer[data-marker="sketch"] { --cb-marker-color: #686868; }
 .reveal .cb-viewer .header, .reveal .cb-viewer .cb-title, .reveal .flipbook .header, .reveal .flipbook .fb-title { font: 300 15px/1.5 var(--r-main-font); color: #474747; }
-.reveal .cb-viewer .cb-window, .reveal .flipbook .codewindow { border: 1px solid #ccc; border-radius: 5px; box-shadow: none; }
-.reveal .cb-viewer .header, .reveal .flipbook .header { border-bottom: 1px solid #ddd; }
-.reveal .cb-viewer .header svg, .reveal .flipbook .header svg { filter: grayscale(1); }
 .reveal .cb-viewer .cb-note { font: 300 17px/1.5 var(--r-main-font); }
 .reveal .cb-window, .reveal .cb-plain { margin-bottom: 16px; }
 .reveal .slides .qmd-example pre, .reveal .slides .qmd-example code { font: 400 16px/1.4 var(--r-code-font); }
-
-.reveal .cb-viewer .cb-window, .reveal .flipbook .codewindow {
---codewindow-header-bg: #f1f1f1;
---codewindow-bg: #fff;
---codewindow-radius: 2px;
---codewindow-header-pad: 0px;
---codewindow-header-height: 29px;
---codewindow-tab-padding: 12px;
-border-radius: 2px;
-}
-.reveal .cb-window .header .file, .reveal .flipbook .header .file {
-box-sizing: border-box; height: 100%; margin-top: 0;
-border-radius: 0; border-right: 1px solid #d6d6d6;
-box-shadow: inset 0 -2px #547893;
-}
 </style>
   <style type="text/css">.reveal
 div.sourceCode
@@ -1275,7 +1256,7 @@ margin-right: 0; }
 </section>
 <section id="walk-through-an-xplyr-change" class="slide level2">
 <h2>Walk through an xplyr change</h2>
-<div class="cb-viewer" data-annotation="tooltip" data-coverage="block" data-marker="highlight" data-muted="false" style="--cb-marker-color:#DEE9F2;--cb-code-size:18px">
+<div class="cb-viewer" data-annotation="tooltip" data-coverage="block" data-marker="highlight" data-muted="true" style="--cb-code-size:18px">
 <div class="cb-window">
 <div class="header">
 <div class="file">
@@ -1292,10 +1273,10 @@ margin-right: 0; }
 <span id="cb1-7"><a href></a><span class="fu">range</span>(capped<span class="sc">$</span>hp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
-<div class="cb-note" data-last="4" data-first="1">
+<div class="cb-note" data-first="1" data-last="4">
 Cap horsepower and count the seven changed cars. The band includes the blank line.
 </div>
-<div class="cb-note" data-last="7" data-first="6">
+<div class="cb-note" data-first="6" data-last="7">
 Inspect the range before and after the cap.
 </div>
 </div>
@@ -1314,13 +1295,13 @@ Inspect the range before and after the cap.
 <span id="cb2-8"><a href></a></span>
 <span id="cb2-9"><a href></a><span class="fu">tail</span>(pressure, <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div class="cb-note" data-last="4" data-first="3">
+<div class="cb-note" data-first="3" data-last="4">
 Map temperature to the horizontal axis and pressure to the vertical axis.
 </div>
-<div class="cb-note" data-last="6" data-first="5">
+<div class="cb-note" data-first="5" data-last="6">
 Label the chart and give the temperature unit.
 </div>
-<div class="cb-note" data-last="7" data-first="7">
+<div class="cb-note" data-first="7" data-last="7">
 Show the pressure unit when the reader hovers over a point.
 </div>
 </div>
@@ -1348,16 +1329,16 @@ Show the pressure unit when the reader hovers over a point.
 <span id="cb3-17"><a href></a>    .sort_values(<span class="st">&quot;sales&quot;</span>, ascending<span class="op">=</span><span class="va">False</span>)</span>
 <span id="cb3-18"><a href></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div class="cb-note" data-last="8" data-first="3">
+<div class="cb-note" data-first="3" data-last="8">
 Build one row per order, including returns.
 </div>
-<div class="cb-note" data-last="13" data-first="12">
+<div class="cb-note" data-first="12" data-last="13">
 Exclude returns and calculate sales per order.
 </div>
-<div class="cb-note" data-last="15" data-first="14">
+<div class="cb-note" data-first="14" data-last="15">
 Aggregate units and sales by region.
 </div>
-<div class="cb-note" data-last="17" data-first="16">
+<div class="cb-note" data-first="16" data-last="17">
 Compute a weighted unit price and rank the regions.
 </div>
 </div>
@@ -1379,10 +1360,10 @@ Compute a weighted unit price and rank the regions.
 <span id="cb4-5"><a href aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">sum</span>(sales))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
-<div class="cb-note" data-last="2" data-first="1">
+<div class="cb-note" data-first="1" data-last="2">
 Pair the quantities with unit prices.
 </div>
-<div class="cb-note" data-last="5" data-first="4">
+<div class="cb-note" data-first="4" data-last="5">
 Sum the sales across all orders.
 </div>
 </div>
@@ -1485,10 +1466,10 @@ Sum the sales across all orders.
 <span id="cb6-3"><a href></a><span class="bu">print</span>(<span class="bu">sum</span>(ventas))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
-<div class="cb-note" data-last="3" data-first="1">
+<div class="cb-note" data-first="1" data-last="3">
 Lee los importes y calcula el total.
 </div>
-<div class="cb-note" data-last="3" data-first="3">
+<div class="cb-note" data-first="3" data-last="3">
 Suma los tres importes.
 </div>
 </div>
