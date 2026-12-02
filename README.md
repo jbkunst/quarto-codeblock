@@ -14,10 +14,16 @@ Set these attributes on each `.codeblock` div in the QMD. The examples in `examp
 
 | Attribute | Default | Purpose |
 |---|---|---|
-| `file` | Required | Source file to annotate |
+| `file` | File or chunk required | Source file to annotate |
 | `language` | File extension | Override syntax highlighting, e.g. `python` for a script without a suffix |
 | `code_size` | Document theme | Positive code font size in pixels |
-| `codewindow` | `false` | Show a framed viewer and filename |
+| `codewindow` | `true` | Show a framed viewer and filename |
 | `code_title` | Filename when framed | Customize the heading, including on a plain viewer |
 | `annotation` | `below` | Use `tooltip` for a note beside the active range, or `below` for a caption under the source. Both follow forward and backward navigation. |
+| `marker` | `highlight` | Active range style: `highlight` (background), `sketch` (wavy underline), or `none` |
+| `coverage` | `block` | One continuous full-width range (including blank lines), or `text` for each line’s content |
+| `marker_color` | Theme | Six-digit hex, e.g. `#FFE58A`, or set `--cb-marker-color` in CSS |
+| `muted` | `false` | Dim other lines during an annotation. CSS `--cb-muted-opacity` defaults to 0.45 |
 | `number_lines` | `true` | Display source line numbers. Annotation ranges always start at 1 |
+
+Use `chunk="sales"` instead of `file` to display a fenced source block declared in the same document, e.g. `{.python #sales .codeblock-source}`. The source block is displayed only in the viewer. The framed viewer uses the single-file Codewindow tab and language icons from [Codewindow](https://github.com/EmilHvitfeldt/quarto-revealjs-codewindow), as in Flipbook.

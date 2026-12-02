@@ -11,15 +11,14 @@ filters: [codeblock]
 
 ## Walk through an xplyr change
 
-::: {.codeblock file="examples/horsepower.R" annotation="tooltip" codewindow="true" code_size="18"}
-- 1 Cap horsepower at 200. xplyr reports seven changed cars.
-- 3-4 Compare the two vectors to count the affected rows.
+::: {.codeblock file="examples/horsepower.R" annotation="tooltip" coverage="block" marker_color="#DEE9F2" codewindow="true" code_size="18"}
+- 1-4 Cap horsepower and count the seven changed cars. The band includes the blank line.
 - 6-7 Inspect the range before and after the cap.
 :::
 
 ## Explain a widget below the code
 
-::: {.codeblock file="examples/scatter.R" annotation="below" codewindow="false" code_size="18"}
+::: {.codeblock file="examples/scatter.R" marker="sketch" coverage="text" annotation="below" codewindow="false" code_size="18"}
 - 3-4 Map temperature to the horizontal axis and pressure to the vertical axis.
 - 5-6 Label the chart and give the temperature unit.
 - 7 Show the pressure unit when the reader hovers over a point.
@@ -27,7 +26,7 @@ filters: [codeblock]
 
 ## Follow a pandas chain without a frame
 
-::: {.codeblock file="examples/regional-sales.py" annotation="tooltip" codewindow="false" code_size="16"}
+::: {.codeblock file="examples/regional-sales.py" marker="none" muted="true" annotation="tooltip" codewindow="false" code_size="16"}
 - 3-8 Build one row per order, including returns.
 - 12-13 Exclude returns and calculate sales per order.
 - 14-15 Aggregate units and sales by region.
@@ -36,7 +35,61 @@ filters: [codeblock]
 
 ## Keep the explanation below a Python file
 
-::: {.codeblock file="examples/orders.py" annotation="below" codewindow="true" number_lines="false" code_size="18"}
+::: {.codeblock file="examples/orders.py" muted="true" annotation="below" codewindow="true" number_lines="false" code_size="18"}
 - 1-2 Pair the quantities with unit prices.
 - 4-5 Sum the sales across all orders.
 :::
+
+## Parámetros del visor
+
+| Parámetro | Qué controla |
+|---|---|
+| `file` o `chunk` | Ruta del script o nombre del bloque en el QMD. |
+| `annotation` | `tooltip` junto a las líneas o `below` debajo del código. |
+| `codewindow`, `code_title` | Marco y nombre en la pestaña. |
+| `code_size`, `number_lines` | Tamaño en píxeles y números de línea. |
+| `language` | Lenguaje de resaltado cuando hace falta indicarlo. |
+
+## Parámetros del marcador
+
+| Parámetro | Qué controla |
+|---|---|
+| `coverage` | `block` cubre el ancho del código, incluidas líneas vacías. `text` sigue el texto de cada línea. |
+| `marker`, `marker_color` | Fondo (`highlight`), subrayado ondulado (`sketch`) o `none`. Color hexadecimal opcional. |
+| `muted` | `true` atenúa las líneas fuera del rango activo. |
+
+## Parámetros · qué escribir en el QMD {#parametros}
+
+Activa `filters: [codeblock]` en el YAML. Define el código y referencia su nombre desde el visor.
+
+:::: {.qmd-example}
+````markdown
+```{.python #ventas .codeblock-source}
+ventas = [12, 18, 30]
+
+print(sum(ventas))
+```
+
+::: {.codeblock chunk="ventas" coverage="block" number_lines="true"}
+- 1-3 Lee los importes y calcula el total.
+- 3 Suma los tres importes.
+:::
+````
+::::
+
+Cambia a `number_lines="false"` para ocultar la numeración.
+
+## Resultado · bloque nombrado
+
+```{.python #ventas .codeblock-source}
+ventas = [12, 18, 30]
+
+print(sum(ventas))
+```
+
+::: {.codeblock chunk="ventas" coverage="block" number_lines="true"}
+- 1-3 Lee los importes y calcula el total.
+- 3 Suma los tres importes.
+:::
+
+Codewindow está activo por defecto. Usa `codewindow="false"` para ocultar el marco o `annotation="below"` para mostrar la nota debajo.

@@ -10,9 +10,22 @@
       });
       code.replaceChildren(...lines.flatMap((line, index) => index ? ["\n", line] : [line]));
     }
+    lines.forEach(line => line.classList.add("cb-line"));
     const notes = Array.from(root.querySelectorAll(".cb-note"));
     const pane = root.querySelector("pre");
     const tooltip = root.dataset.annotation === "tooltip";
+    function positionBlock() {
+      if (root.dataset.coverage !== "block") return;
+      const selected = code.querySelectorAll(".cb-mark");
+      const bounds = code.getBoundingClientRect();
+      if (!selected.length || !bounds.width || !code.offsetWidth) return;
+      const scale = bounds.width / code.offsetWidth;
+      const first = selected[0].getBoundingClientRect();
+      const last = selected[selected.length - 1].getBoundingClientRect();
+      code.style.setProperty("--cb-block-top", (first.top - bounds.top) / scale + "px");
+      code.style.setProperty("--cb-block-height", (last.bottom - first.top) / scale + "px");
+    }
+    if (root.dataset.coverage === "block") new ResizeObserver(positionBlock).observe(code);
     function positionNote() {
       const note = root.querySelector(".cb-note:not([hidden])");
       const first = root.querySelector(".cb-mark");
@@ -33,6 +46,7 @@
     function show(step) {
       notes.forEach((note, i) => { note.hidden = i !== step; });
       const note = notes[step];
+      root.classList.toggle("cb-active", !!note);
       lines.forEach((line, i) => line.classList.toggle("cb-mark",
         !!note && i + 1 >= Number(note.dataset.first) && i + 1 <= Number(note.dataset.last)));
       const first = root.querySelector(".cb-mark");
@@ -42,6 +56,7 @@
           pane.scrollTop += (first.getBoundingClientRect().top - bounds.top) *
             pane.offsetHeight / bounds.height - pane.clientHeight / 3;
         }
+        positionBlock();
         positionNote();
       }
     }
