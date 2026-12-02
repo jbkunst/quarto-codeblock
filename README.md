@@ -29,6 +29,16 @@ Set these attributes on each `.codeblock` div in the QMD. The examples in `examp
 | `muted` | `true` | Use gray text for inactive lines and retain syntax colors in the selected range |
 | `number_lines` | `true` | Display source line numbers. Annotation ranges always start at 1 |
 
+### How marker and coverage work together
+
+| Marker | `coverage="text"` | `coverage="block"` |
+|---|---|---|
+| `highlight` | Fill behind each selected line’s text | One filled band across the panel, including blank lines |
+| `sketch` | Wavy underline beneath the text | Dashed outline around the whole range |
+| `none` (default) | No mark | No mark |
+
+`muted="true"` independently grays out inactive lines. With the default `marker="none"`, the selected lines keep their syntax colors and coverage has no visible effect.
+
 Use `chunk="sales"` instead of `file` to display a fenced source block declared in the same document, e.g. `{.python #sales .codeblock-source}`. The source block is displayed only in the viewer. The framed viewer uses the single-file Codewindow tab and language icons from [Codewindow](https://github.com/EmilHvitfeldt/quarto-revealjs-codewindow), as in Flipbook.
 
 The example deck uses a 1440 × 810 (16:9) canvas. Use `code_size="16"` on a codeblock for 16 CSS pixels before Reveal scales the slide to the screen. Break long calls across source lines to keep their indentation readable.
