@@ -12,9 +12,22 @@ format:
 filters: [codeblock]
 ---
 
+## App 01 · Review {#app-01-repaso}
+
+::: {.codeblock file="examples/app.R"}
+- 8-10 Define the sidebar and the main area of the app.
+- 11-12 Choose the forecast horizon in months.
+- 13-14 Select the colour for the forecast line.
+- 16-19 Reserve space for the plot inside the card.
+- 22-24 Connect the plot output to the server.
+- 26 Use the selected horizon to forecast the series.
+- 28-29 Draw the forecast with the selected colour.
+- 34 Run the app with its UI and server.
+:::
+
 ## Walk through an xplyr change
 
-::: {.codeblock file="examples/horsepower.R" annotation="tooltip" coverage="block" muted="true" codewindow="true" code_size="18"}
+::: {.codeblock file="examples/horsepower.R" marker="highlight" annotation="tooltip" coverage="block" muted="true" codewindow="true" code_size="18"}
 - 1-4 Cap horsepower and count the seven changed cars. The band includes the blank line.
 - 6-7 Inspect the range before and after the cap.
 :::

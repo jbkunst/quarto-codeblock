@@ -25,14 +25,10 @@
 .reveal .flipbook .fb-panel { font: 300 17px/1.55 var(--r-main-font); }
 .reveal .cb-viewer pre, .reveal .flipbook .fb-panel:first-child pre { font: 400 var(--cb-code-size, 16px)/1.55 var(--r-code-font); }
 .reveal .cb-viewer pre code, .reveal .flipbook .fb-panel:first-child pre code { font-family: var(--r-code-font); }
-.reveal .cb-viewer pre code span, .reveal .flipbook .fb-panel:first-child code span { color: #333; font-weight: 400; }
-.reveal .cb-viewer pre code span.co, .reveal .flipbook .fb-panel:first-child code span.co { color: #626262; }
 .reveal .cb-viewer { --cb-marker-color: #fff2b8; }
 .reveal .cb-viewer[data-marker="sketch"] { --cb-marker-color: #686868; }
 .reveal .cb-viewer .header, .reveal .cb-viewer .cb-title, .reveal .flipbook .header, .reveal .flipbook .fb-title { font: 300 15px/1.5 var(--r-main-font); color: #474747; }
-.reveal .cb-viewer .cb-note { font: 300 17px/1.5 var(--r-main-font); }
 .reveal .cb-window, .reveal .cb-plain { margin-bottom: 16px; }
-.reveal .slides .cb-viewer .cb-window { box-sizing: border-box; border: 1px solid #dce2e5; }
 
 .reveal .slides .qmd-example pre, .reveal .slides .qmd-example code { font: 400 16px/1.4 var(--r-code-font); }
 

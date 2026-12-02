@@ -73,17 +73,17 @@ local function viewer(div)
   local content = {pandoc.Div(panel, pandoc.Attr("", {frame and "cb-window" or "cb-plain"}))}
   for _, step in ipairs(steps) do table.insert(content, step) end
   local viewer = pandoc.Attr(div.identifier, {"cb-viewer"})
-  local annotation = attrs.annotation or "below"
+  local annotation = attrs.annotation or "tooltip"
   assert(annotation == "below" or annotation == "tooltip", "annotation must be below or tooltip")
   viewer.attributes["data-annotation"] = annotation
   local coverage = attrs.coverage or "block"
   assert(coverage == "block" or coverage == "text", "coverage must be block or text")
   viewer.attributes["data-coverage"] = coverage
-  local marker = attrs.marker or "highlight"
+  local marker = attrs.marker or "none"
   assert(marker == "highlight" or marker == "sketch" or marker == "none",
     "marker must be highlight, sketch or none")
   viewer.attributes["data-marker"] = marker
-  viewer.attributes["data-muted"] = tostring(enabled(attrs, "muted", false))
+  viewer.attributes["data-muted"] = tostring(enabled(attrs, "muted", true))
   local styles = {}
   if attrs.marker_color then
     assert(attrs.marker_color:match("^#%x%x%x%x%x%x$"), "marker_color must be a six-digit hex color")
